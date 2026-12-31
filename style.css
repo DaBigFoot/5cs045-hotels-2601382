@@ -1,0 +1,7 @@
+table, th, td{
+	width: 30%;
+	border: 1px solid;
+}
+th, td {
+  padding: 10px;
+}
