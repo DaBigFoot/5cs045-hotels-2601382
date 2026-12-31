@@ -6,7 +6,6 @@ $sql = "SELECT h.hotel_name, h.price, c.city_name
 		INNER JOIN exam_cities c ON h.city_id=c.city_id;";
 $stmt = $pdo->query($sql)-> fetchall(PDO::FETCH_ASSOC);
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,23 +19,25 @@ $stmt = $pdo->query($sql)-> fetchall(PDO::FETCH_ASSOC);
 	<form method="POST" action="add.php">
 		hotel_name: <input type="text" name="hotel_name" required>
 		price: <input type="integer" name="price">
-		city_id: <input type="number" name="city_id" required>
+		city_id: <input type="number" name="city_id" required min='1' max='5'>
 		<button>Submit</button>
 	</form>
 	<br><br>
-  <table>
-    <tr>
-      <th>Hotel Name </th>
-      <th> Price </th>
-      <th> City Name </th>
-    </tr>
-    <?php foreach ($stmt as $row): ?>
-    <tr>
-      <td><?= htmlspecialchars($row['hotel_name']) ?></td>
-      <td><?= htmlspecialchars($row['price']) ?></td>
-      <td><?= htmlspecialchars($row['city_name']) ?></td>
-    </tr>
-    <?php endforeach; ?>
-  </table>
+	<div class="centre">
+	  <table>
+	    <tr>
+	      <th>Hotel Name </th>
+	      <th> Price </th>
+	      <th> City Name </th>
+	    </tr>
+	    <?php foreach ($stmt as $row): ?>
+	    <tr>
+	      <td><?= htmlspecialchars($row['hotel_name']) ?></td>
+	      <td><?= htmlspecialchars($row['price']) ?></td>
+	      <td><?= htmlspecialchars($row['city_name']) ?></td>
+	    </tr>
+	    <?php endforeach; ?>
+	  </table>
+</div>
 </body>
 </html>

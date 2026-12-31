@@ -1,6 +1,17 @@
-table, th, td{
+.centre{
+	display: flex;
+  	justify-content: center;
+  	align-items: center;	
+}
+
+table{
+	margin: 30px;
+}
+
+table, th, td{	
 	width: 30%;
 	border: 1px solid;
+
 }
 th, td {
   padding: 10px;
