@@ -16,10 +16,11 @@ $stmt = $pdo->query($sql)-> fetchall(PDO::FETCH_ASSOC);
 </head>
 <body>
 	<h1>Hotels</h1>
+	<p> Add your hotel below </p>
 	<form method="POST" action="add.php">
-		hotel_name: <input type="text" name="hotel_name" required>
-		price: <input type="integer" name="price">
-		city_id: <input type="number" name="city_id" required min='1' max='5'>
+		<b>hotel_name: </b><input type="text" name="hotel_name" required><br><br>
+		<b>price: </b><input type="integer" name="price"><br><br>
+		<b>city_id: </b><input type="number" name="city_id" required min='1' max='5'>
 		<button>Submit</button>
 	</form>
 	<br><br>
